@@ -129,7 +129,7 @@ public class MainController {
     private void abrirFormulario(OrdenEnvio ordenAEditar) {
         try {
             FXMLLoader loader = new FXMLLoader(App.class.getResource("/cl/duoc/bicilog/view/form-view.fxml"));
-            Scene scene = new Scene(loader.load(), 640, 580);
+            Scene scene = new Scene(loader.load(), 640, 680);
             scene.getStylesheets().add(Objects.requireNonNull(
                     App.class.getResource("/cl/duoc/bicilog/view/bicilog.css")).toExternalForm());
 
@@ -140,7 +140,7 @@ public class MainController {
             modal.setTitle(ordenAEditar == null ? "BiciLog · Nueva Solicitud" : "BiciLog · Editar " + ordenAEditar.getCodigo());
             modal.initModality(Modality.APPLICATION_MODAL);
             modal.initOwner(tblOrdenes.getScene().getWindow());
-            modal.setResizable(false);
+            modal.setResizable(true);
             modal.setScene(scene);
             modal.showAndWait();
 
