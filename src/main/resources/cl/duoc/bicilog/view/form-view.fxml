@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.bicilog.controller.FormController"
+      spacing="12" styleClass="form-container">
+
+    <padding>
+        <Insets top="18" right="22" bottom="18" left="22"/>
+    </padding>
+
+    <Label fx:id="lblTituloForm" text="Solicitud de Envío" styleClass="form-title"/>
+
+    <GridPane hgap="12" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="32"/>
+            <ColumnConstraints percentWidth="68"/>
+        </columnConstraints>
+
+        <Label text="Código (ENV-0001):" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="field-label"/>
+        <TextField fx:id="txtCodigo" promptText="Ej: ENV-0003" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Tipo de solicitud:" GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="field-label"/>
+        <ComboBox fx:id="cbTipo" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Descripción:" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="field-label"/>
+        <TextField fx:id="txtDescripcion" promptText="Detalle del despacho" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Cantidad de envíos (1-100):" GridPane.rowIndex="3" GridPane.columnIndex="0" styleClass="field-label"/>
+        <TextField fx:id="txtCantidad" promptText="Ej: 2" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Estado:" GridPane.rowIndex="4" GridPane.columnIndex="0" styleClass="field-label"/>
+        <ComboBox fx:id="cbEstado" maxWidth="Infinity" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <VBox spacing="6" styleClass="card-section">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Remitente:" styleClass="section-header"/>
+            <CheckBox fx:id="chkNuevoRemitente" text="Registrar nuevo remitente"/>
+        </HBox>
+        <ComboBox fx:id="cbRemitente" maxWidth="Infinity"/>
+        <VBox fx:id="boxNuevoRemitente" spacing="6">
+            <HBox spacing="8">
+                <TextField fx:id="txtRemCodigo" promptText="Código (ENT-0003)" prefWidth="150"/>
+                <TextField fx:id="txtRemNombre" promptText="Nombre empresa / entidad" HBox.hgrow="ALWAYS"/>
+            </HBox>
+            <TextField fx:id="txtRemCorreo" promptText="Correo contacto (ej: envios@empresa.cl)"/>
+        </VBox>
+    </VBox>
+
+    <HBox spacing="12">
+        <VBox fx:id="boxDocumentos" spacing="6" HBox.hgrow="ALWAYS" styleClass="card-section">
+            <Label text="Datos EnvioDocumentos" styleClass="section-header"/>
+            <TextField fx:id="txtKilometros" promptText="Kilómetros (1 - 500)"/>
+            <ComboBox fx:id="cbPrioridad" maxWidth="Infinity"/>
+        </VBox>
+
+        <VBox fx:id="boxPaquete" spacing="6" HBox.hgrow="ALWAYS" styleClass="card-section">
+            <Label text="Datos EnvioPaquete" styleClass="section-header"/>
+            <ComboBox fx:id="cbTamano" maxWidth="Infinity"/>
+            <ComboBox fx:id="cbProteccion" maxWidth="Infinity"/>
+        </VBox>
+    </HBox>
+
+    <Label fx:id="lblErrorForm" styleClass="msg-error" wrapText="true"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#onCancelar" styleClass="btn-secondary"/>
+        <Button text="Guardar Solicitud" onAction="#onGuardar" styleClass="btn-primary"/>
+    </HBox>
+</VBox>

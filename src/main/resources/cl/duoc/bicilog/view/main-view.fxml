@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.bicilog.controller.MainController"
+            styleClass="root-pane">
+
+    <top>
+        <VBox spacing="10" styleClass="header-banner">
+            <padding>
+                <Insets top="16" right="20" bottom="16" left="20"/>
+            </padding>
+            <Label text="BiciLog · Logística Urbana en Bicicleta" styleClass="app-title"/>
+            <Label text="Gestión centralizada de solicitudes de despacho ecológico (Documentos y Paquetería)" styleClass="app-subtitle"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="16" right="20" bottom="12" left="20"/>
+            </padding>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Buscar:" styleClass="field-label"/>
+                <TextField fx:id="txtBuscar"
+                           promptText="Filtrar en tiempo real por código (ENV-0001) o nombre de remitente..."
+                           HBox.hgrow="ALWAYS"/>
+                <Button text="+ Nueva Solicitud" onAction="#onRegistrar" styleClass="btn-primary"/>
+                <Button text="Editar" onAction="#onEditar" styleClass="btn-secondary"/>
+                <Button text="Eliminar" onAction="#onEliminar" styleClass="btn-danger"/>
+            </HBox>
+
+            <TableView fx:id="tblOrdenes" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="105"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="145"/>
+                    <TableColumn fx:id="colRemitente" text="Remitente" prefWidth="235"/>
+                    <TableColumn fx:id="colDescripcion" text="Descripción" prefWidth="240"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="115"/>
+                    <TableColumn fx:id="colValor" text="Valor (CLP)" prefWidth="120"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="15" alignment="CENTER_LEFT" styleClass="status-bar">
+            <padding>
+                <Insets top="10" right="20" bottom="10" left="20"/>
+            </padding>
+            <Label fx:id="lblMensaje" text="Listo." HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <Label fx:id="lblResumen" text="Mostrando: 0 solicitudes" styleClass="summary-badge"/>
+        </HBox>
+    </bottom>
+</BorderPane>
